@@ -1,5 +1,9 @@
 import os
 import sys
+import joblib
+import concurrent.futures
+import sklearn
+import sentence_transformers
 
 # Ensure FFmpeg is in the system path for pydub, whisper, and yt-dlp
 FFMPEG_BIN_PATH = r"C:\Users\HARSH\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.1-full_build\bin"
