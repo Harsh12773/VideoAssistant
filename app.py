@@ -435,7 +435,19 @@ def render_step_bar(label: str, key: str, icon: str):
 
 # ─── Sidebar ────────────────────────────────────────────────────────────────────
 with st.sidebar:
-    source = st.text_input("YouTube URL or File Path", placeholder="https://youtube.com/watch?v=... or /path/to/file.mp4")
+    st.markdown('<div style="font-size:0.9rem;font-weight:700;color:white;margin-bottom:0.5rem">📥 Input Source</div>', unsafe_allow_html=True)
+    input_type = st.radio("Choose Input Type", ["YouTube URL", "File Upload"], label_visibility="collapsed")
+    
+    source = ""
+    if input_type == "YouTube URL":
+        source = st.text_input("YouTube URL", placeholder="https://youtube.com/watch?v=...")
+    else:
+        uploaded_file = st.file_uploader("Upload Audio or Video", type=["mp3", "wav", "mp4", "m4a", "mov"])
+        if uploaded_file is not None:
+            os.makedirs("downloads", exist_ok=True)
+            source = os.path.join("downloads", uploaded_file.name)
+            with open(source, "wb") as f:
+                f.write(uploaded_file.getbuffer())
 
     language = st.selectbox("Language", ["english", "hinglish"], index=0)
 
