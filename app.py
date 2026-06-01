@@ -500,9 +500,11 @@ st.markdown("---")
 
 # ── Run Pipeline ────────────────────────────────────────────────────────────────
 if run_btn:
-    if not source.strip():
-        st.error("Please enter a YouTube URL or file path.")
+    source_clean = source.strip().strip('"\'')
+    if not source_clean:
+        st.error("Please enter a YouTube URL or upload a file.")
     else:
+        source = source_clean
         st.session_state.pipeline_done = False
         st.session_state.result = None
         st.session_state.chat_history = []
