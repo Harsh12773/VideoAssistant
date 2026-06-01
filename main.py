@@ -25,7 +25,9 @@ def run_pipeline(source: str, language: str = "english") -> dict:
     decisions = extract_key_decisions(transcript)
     questions = extract_questions(transcript)
 
-    rag_chain = build_rag_chain(transcript)
+    import uuid
+    meeting_id = str(uuid.uuid4())
+    rag_chain = build_rag_chain(transcript, meeting_id)
 
     return {
         "title": title,
