@@ -60,17 +60,3 @@ CHROMA_SERVER_AUTH_TOKEN=
 
 ---
 
-## 🏗️ Architecture & Pipeline Flow
-
-```mermaid
-graph TD
-    A[Video/Audio Input] -->|File Upload / YouTube| B(Audio Chunking & Conversion)
-    B -->|WAV Chunks| C[Sarvam AI STT API]
-    C -->|English Transcripts| D{Core Pipeline}
-    D -->|Text Analysis| E[Mistral LLM Summarizer]
-    D -->|Mistral Embeddings| F[Chroma DB HTTP Server]
-    E -->|Summary & Actions| G[Meetings Metadata Collection]
-    F -->|Vector Chunks| H[Chunks Collection v2]
-    G -->|Sidebar History UI| I[Client Interface]
-    H -->|RAG Question Answering| I
-```
